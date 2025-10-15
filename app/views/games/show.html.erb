@@ -1,0 +1,25 @@
+<div class="max-w-3xl mx-auto p-6" data-controller="slots" data-slots-game-id-value="<%= @game.id %>">
+  <h1 class="text-3xl mb-4">Slot Machine</h1>
+
+  <div class="mb-4">
+    <p>Bank Balance: <strong id="bank-balance"><%= current_player.bank_balance %></strong></p>
+    <p>Game Balance: <strong id="game-balance"><%= @game.game_balance %></strong></p>
+  </div>
+
+  <!-- Results Area -->
+  <div id="results" class="flex gap-4 mb-4">
+    <% 3.times do |i| %>
+      <div data-slots-target="slot" class="w-20 h-20 flex items-center justify-center border rounded text-3xl bg-white">—</div>
+    <% end %>
+  </div>
+
+  <div class="flex gap-4">
+    <button data-action="click->slots#roll" data-slots-target="rollButton" class="px-4 py-2 bg-indigo-600 text-white rounded" <%= "disabled" if @game.game_balance < 1 %>>Roll (1)</button>
+
+    <% if @game.game_balance > 0 %>
+      <%= button_to "Cash Out", game_path(@game), method: :delete, class: "px-4 py-2 bg-yellow-500 rounded", data: { action: "mouseover->slots#maybeDisableCashOut" } %>
+    <% end %>
+  </div>
+
+  <div id="message" class="mt-4 text-sm"></div>
+</div>

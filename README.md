@@ -64,7 +64,7 @@ rails reset_and_seed
 ## Starting/running the application
 
 ```
-rails s
+bin/dev
 ```
 
 ## Running tests

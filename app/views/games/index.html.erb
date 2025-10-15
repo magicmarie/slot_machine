@@ -1,0 +1,35 @@
+<%# Tailwind container %>
+<div class="max-w-3xl mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-4">Slot Machine</h1>
+
+  <div class="mb-4">
+    <p class="text-sm">Entry Fee: <strong>10 credits</strong></p>
+    <p class="text-sm">Roll Cost: <strong>1 credit</strong></p>
+    <p class="text-sm">Win if all three slots match. Wins: 🍋(10) 🍊(20) 🍉(30) 🍒(40)</p>
+  </div>
+
+  <div class="mb-6">
+    <p class="text-lg">Bank Balance: <strong id="bank-balance"><%= current_player.bank_balance %></strong></p>
+    <% if @game.present? && @game.active? %>
+      <%= link_to "Continue Game", game_path(@game), class: "mt-2 inline-block bg-blue-600 text-white px-4 py-2 rounded" %>
+    <% else %>
+      <% if current_player.bank_balance >= 10 %>
+        <%= form_with url: games_path, method: :post do %>
+          <%= submit_tag "Start Game (10 credits)", class: "mt-2 bg-green-600 text-white px-4 py-2 rounded" %>
+        <% end %>
+      <% else %>
+        <button class="mt-2 bg-gray-400 text-white px-4 py-2 rounded" disabled>Insufficient funds</button>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div>
+    <h2 class="text-xl font-semibold">Last Game</h2>
+    <% if @game %>
+      <p>Game Balance: <strong><%= @game.game_balance %></strong></p>
+      <p>Active: <%= @game.active? ? "Yes" : "No" %></p>
+    <% else %>
+      <p>No active game</p>
+    <% end %>
+  </div>
+</div>
